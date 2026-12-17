@@ -115,6 +115,23 @@ h1 { margin: 0 0 6px; color: var(--pink-800); font-size: clamp(22px, 4.5vw, 30px
 .pairs .hz { font-size:26px; }
 .pairs small { color:var(--ink-soft); display:block; }
 @media (max-width: 420px) { .qs { font-size:28px; } .opt, .mbtn { font-size:26px; } }
+/* mỗi cặp nối xong một màu riêng */
+.mbtn.done.pc0 { background:#dbeafe; border-color:#60a5fa; color:#1e40af; }
+.pairs li.pc0 { background:#dbeafe; border-color:#60a5fa; }
+.mbtn.done.pc1 { background:#dcfce7; border-color:#4ade80; color:#166534; }
+.pairs li.pc1 { background:#dcfce7; border-color:#4ade80; }
+.mbtn.done.pc2 { background:#fef3c7; border-color:#fbbf24; color:#92400e; }
+.pairs li.pc2 { background:#fef3c7; border-color:#fbbf24; }
+.mbtn.done.pc3 { background:#ede9fe; border-color:#a78bfa; color:#5b21b6; }
+.pairs li.pc3 { background:#ede9fe; border-color:#a78bfa; }
+.mbtn.done.pc4 { background:#ccfbf1; border-color:#2dd4bf; color:#115e59; }
+.pairs li.pc4 { background:#ccfbf1; border-color:#2dd4bf; }
+.mbtn.done.pc5 { background:#ffedd5; border-color:#fb923c; color:#9a3412; }
+.pairs li.pc5 { background:#ffedd5; border-color:#fb923c; }
+.mbtn.done.pc6 { background:#ecfccb; border-color:#a3e635; color:#3f6212; }
+.pairs li.pc6 { background:#ecfccb; border-color:#a3e635; }
+.mbtn.done.pc7 { background:#e2e8f0; border-color:#94a3b8; color:#334155; }
+.pairs li.pc7 { background:#e2e8f0; border-color:#94a3b8; }
 </style>
 </head>
 <body>
@@ -218,6 +235,7 @@ function onMatch(b) {
   const i = +selL.dataset.i, j = +b.dataset.i;
   if (i === j) {
     selL.classList.remove('sel'); selL.classList.add('done'); b.classList.add('done');
+    const pc = 'pc' + (i % 8); selL.classList.add(pc); b.classList.add(pc);
     selL = null; matched++;
     $('mCount').textContent = matched + '/' + PAIRS.length;
     $('mFill').style.width = (matched / PAIRS.length * 100) + '%';
@@ -232,8 +250,8 @@ function onMatch(b) {
 function finishMatch() {
   const fb = $('mfb');
   fb.hidden = false;
-  fb.innerHTML = '<b>✔ Đã nối xong! Ghi nhớ các cặp:</b><ul class="pairs">' + PAIRS.map(p =>
-    '<li><span class="hz">' + esc(p.lab) + '</span> · ' + esc(p.vi) + '<small><span class="hz">' + esc(p.ex) + '</span><br>' + esc(p.py) + '<br>' + esc(p.exvi) + '</small></li>').join('') + '</ul>';
+  fb.innerHTML = '<b>✔ Đã nối xong! Ghi nhớ các cặp:</b><ul class="pairs">' + PAIRS.map((p, i) =>
+    '<li class="pc' + (i % 8) + '"><span class="hz">' + esc(p.lab) + '</span> · ' + esc(p.vi) + '<small><span class="hz">' + esc(p.ex) + '</span><br>' + esc(p.py) + '<br>' + esc(p.exvi) + '</small></li>').join('') + '</ul>';
   $('mNext').hidden = false;
 }
 
